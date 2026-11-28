@@ -7,7 +7,12 @@
 **زبان مستندات:** [English](README.md) | [فارسی](README.fa.md)
 
 ---
+## پیش‌نمایش پروژه
 
+![تصویری از اجرای پروژه اتوماسیون وب](screenshots/homepage.png)
+
+
+---
 ## امکانات
 
 - اجرا و مدیریت مرورگر Firefox با استفاده از Playwright

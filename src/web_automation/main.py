@@ -25,8 +25,11 @@ def main():
         # Take screenshot
         automation.take_screenshot("homepage.png")
 
+        input("Press Enter to close the browser...")
+
     except Exception as error:
         print(f"Automation error: {error}")
+
 
     finally:
         # Close browser

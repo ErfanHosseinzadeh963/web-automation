@@ -8,6 +8,11 @@ The project provides a foundation for browser automation, including website navi
 
 ---
 
+## Project Preview
+
+![Web Automation Preview](screenshots/homepage.png)
+
+
 ## Features
 
 - Launch and manage Firefox using Playwright.
