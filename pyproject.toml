@@ -11,6 +11,9 @@ dependencies = [
     "python-dotenv (>=1.2.4,<2.0.0)"
 ]
 
+[tool.poetry]
+packages = [{ include = "web_automation", from = "src" }]
+
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
