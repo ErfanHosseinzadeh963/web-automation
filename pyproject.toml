@@ -1,0 +1,16 @@
+[project]
+name = "web-automation"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Erfan Hosseinzadeh",email = "erfan2864z.mxl@gmail.com"}
+]
+requires-python = ">=3.11"
+dependencies = [
+    "playwright (>=1.65.2,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
