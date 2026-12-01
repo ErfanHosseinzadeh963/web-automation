@@ -34,3 +34,12 @@ def test_get_page_title():
 
     assert result == "Example Domain"
     mock_page.title.assert_called_once()
+def test_get_current_url():
+    mock_page = Mock()
+    mock_page.url = "https://example.com/"
+
+    automation = Automation(mock_page)
+
+    result = automation.get_current_url()
+
+    assert result == "https://example.com/"
