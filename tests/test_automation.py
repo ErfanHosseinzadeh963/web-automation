@@ -15,3 +15,12 @@ def test_open_url_success():
     )
 
     assert result is True
+def test_open_url_failure():
+    mock_page = Mock()
+    mock_page.goto.side_effect = Exception("Connection failed")
+
+    automation = Automation(mock_page)
+
+    result = automation.open_url("https://invalid-example.com")
+
+    assert result is False
