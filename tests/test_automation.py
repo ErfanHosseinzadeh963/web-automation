@@ -43,3 +43,15 @@ def test_get_current_url():
     result = automation.get_current_url()
 
     assert result == "https://example.com/"
+def test_take_screenshot_success(tmp_path):
+    mock_page = Mock()
+    automation = Automation(mock_page)
+
+    result = automation.take_screenshot("test.png")
+
+    mock_page.screenshot.assert_called_once_with(
+        path="screenshots/test.png",
+        full_page=True,
+    )
+
+    assert result is True
