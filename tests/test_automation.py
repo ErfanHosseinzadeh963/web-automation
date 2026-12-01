@@ -1,3 +1,4 @@
+import pytest
 from unittest.mock import Mock
 
 from web_automation.automation import Automation
@@ -106,3 +107,11 @@ def test_take_screenshot_failure():
     result = automation.take_screenshot("test.png")
 
     assert result is False
+def test_get_page_title_failure():
+    mock_page = Mock()
+    mock_page.title.side_effect = Exception("Title retrieval failed")
+
+    automation = Automation(mock_page)
+
+    with pytest.raises(Exception, match="Title retrieval failed"):
+        automation.get_page_title()
