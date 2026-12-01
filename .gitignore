@@ -19,3 +19,5 @@ test-results/
 playwright-report/
 screenshots/*
 !screenshots/.gitkeep
+logs/*
+!logs/.gitkeep
