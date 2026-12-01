@@ -97,3 +97,12 @@ def test_fill_failure():
     result = automation.fill("#username", "test_user")
 
     assert result is False
+def test_take_screenshot_failure():
+    mock_page = Mock()
+    mock_page.screenshot.side_effect = Exception("Screenshot failed")
+
+    automation = Automation(mock_page)
+
+    result = automation.take_screenshot("test.png")
+
+    assert result is False
