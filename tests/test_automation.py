@@ -24,3 +24,13 @@ def test_open_url_failure():
     result = automation.open_url("https://invalid-example.com")
 
     assert result is False
+def test_get_page_title():
+    mock_page = Mock()
+    mock_page.title.return_value = "Example Domain"
+
+    automation = Automation(mock_page)
+
+    result = automation.get_page_title()
+
+    assert result == "Example Domain"
+    mock_page.title.assert_called_once()
