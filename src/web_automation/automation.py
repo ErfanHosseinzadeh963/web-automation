@@ -2,6 +2,11 @@ from pathlib import Path
 
 from playwright.sync_api import Page, TimeoutError as PlaywrightTimeoutError
 
+from web_automation.logger import setup_logger
+
+
+logger = setup_logger()
+
 
 class Automation:
     def __init__(self, page: Page):
@@ -12,11 +17,11 @@ class Automation:
 
         try:
             self.page.goto(url, wait_until="domcontentloaded")
-            print(f"Opened: {url}")
+            logger.info("Opened: %s", url)
             return True
 
-        except Exception as error:
-            print(f"Failed to open URL: {error}")
+        except Exception:
+            logger.exception("Failed to open URL: %s", url)
             return False
 
     def click(self, selector: str) -> bool:
@@ -24,15 +29,15 @@ class Automation:
 
         try:
             self.page.locator(selector).click()
-            print(f"Clicked: {selector}")
+            logger.info("Clicked: %s", selector)
             return True
 
         except PlaywrightTimeoutError:
-            print(f"Element not found or not clickable: {selector}")
+            logger.warning("Element not found or not clickable: %s", selector)
             return False
 
-        except Exception as error:
-            print(f"Click failed: {error}")
+        except Exception:
+            logger.exception("Click failed: %s", selector)
             return False
 
     def fill(self, selector: str, value: str) -> bool:
@@ -40,15 +45,15 @@ class Automation:
 
         try:
             self.page.locator(selector).fill(value)
-            print(f"Filled: {selector}")
+            logger.info("Filled input: %s", selector)
             return True
 
         except PlaywrightTimeoutError:
-            print(f"Input not found: {selector}")
+            logger.warning("Input not found: %s", selector)
             return False
 
-        except Exception as error:
-            print(f"Fill failed: {error}")
+        except Exception:
+            logger.exception("Fill failed: %s", selector)
             return False
 
     def get_page_title(self) -> str:
@@ -66,16 +71,16 @@ class Automation:
 
         try:
             screenshot_path = Path("screenshots")
-            screenshot_path.mkdir(exist_ok=True)
+            screenshot_path.mkdir(parents=True, exist_ok=True)
 
             self.page.screenshot(
                 path=str(screenshot_path / filename),
                 full_page=True
             )
 
-            print(f"Screenshot saved: {filename}")
+            logger.info("Screenshot saved: %s", filename)
             return True
 
-        except Exception as error:
-            print(f"Screenshot failed: {error}")
+        except Exception:
+            logger.exception("Screenshot failed: %s", filename)
             return False
