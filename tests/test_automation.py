@@ -76,3 +76,24 @@ def test_click_failure():
     result = automation.click("#login-button")
 
     assert result is False
+def test_fill_success():
+    mock_page = Mock()
+    automation = Automation(mock_page)
+
+    result = automation.fill("#username", "test_user")
+
+    mock_page.locator.assert_called_once_with("#username")
+    mock_page.locator.return_value.fill.assert_called_once_with("test_user")
+
+    assert result is True
+
+
+def test_fill_failure():
+    mock_page = Mock()
+    mock_page.locator.return_value.fill.side_effect = Exception("Fill failed")
+
+    automation = Automation(mock_page)
+
+    result = automation.fill("#username", "test_user")
+
+    assert result is False
