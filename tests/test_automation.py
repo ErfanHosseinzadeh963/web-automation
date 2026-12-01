@@ -55,3 +55,24 @@ def test_take_screenshot_success(tmp_path):
     )
 
     assert result is True
+def test_click_success():
+    mock_page = Mock()
+    automation = Automation(mock_page)
+
+    result = automation.click("#login-button")
+
+    mock_page.locator.assert_called_once_with("#login-button")
+    mock_page.locator.return_value.click.assert_called_once()
+
+    assert result is True
+
+
+def test_click_failure():
+    mock_page = Mock()
+    mock_page.locator.return_value.click.side_effect = Exception("Click failed")
+
+    automation = Automation(mock_page)
+
+    result = automation.click("#login-button")
+
+    assert result is False
