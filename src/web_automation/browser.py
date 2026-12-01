@@ -1,5 +1,10 @@
 from playwright.sync_api import sync_playwright, Browser, Page
 
+from web_automation.logger import setup_logger
+
+
+logger = setup_logger()
+
 
 class BrowserManager:
     def __init__(self, headless: bool = False):
@@ -11,27 +16,35 @@ class BrowserManager:
     def start(self) -> Page:
         """Start Firefox and create a new page."""
 
-        self.playwright = sync_playwright().start()
+        logger.info("Starting Firefox browser...")
 
-        self.browser = self.playwright.firefox.launch(
-            headless=self.headless
-        )
+        try:
+            self.playwright = sync_playwright().start()
 
-        self.page = self.browser.new_page(
-            viewport={
-                "width": 1366,
-                "height": 768
-            }
-        )
+            self.browser = self.playwright.firefox.launch(
+                headless=self.headless
+            )
 
-        print("Firefox browser started successfully.")
+            self.page = self.browser.new_page(
+                viewport={
+                    "width": 1366,
+                    "height": 768
+                }
+            )
 
-        return self.page
+            logger.info("Firefox browser started successfully.")
+
+            return self.page
+
+        except Exception:
+            logger.exception("Failed to start Firefox browser.")
+            raise
 
     def get_page(self) -> Page:
         """Return the current browser page."""
 
         if self.page is None:
+            logger.error("Browser is not started.")
             raise RuntimeError(
                 "Browser is not started. Call start() first."
             )
@@ -40,6 +53,8 @@ class BrowserManager:
 
     def close(self):
         """Close browser and stop Playwright."""
+
+        logger.info("Closing browser...")
 
         if self.browser:
             self.browser.close()
@@ -51,4 +66,4 @@ class BrowserManager:
 
         self.page = None
 
-        print("Browser closed successfully.")
+        logger.info("Browser closed successfully.")
