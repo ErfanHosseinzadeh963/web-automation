@@ -115,3 +115,16 @@ def test_get_page_title_failure():
 
     with pytest.raises(Exception, match="Title retrieval failed"):
         automation.get_page_title()
+def test_get_current_url_failure():
+    mock_page = Mock()
+
+    type(mock_page).url = property(
+        lambda self: (_ for _ in ()).throw(
+            Exception("URL retrieval failed")
+        )
+    )
+
+    automation = Automation(mock_page)
+
+    with pytest.raises(Exception, match="URL retrieval failed"):
+        automation.get_current_url()
